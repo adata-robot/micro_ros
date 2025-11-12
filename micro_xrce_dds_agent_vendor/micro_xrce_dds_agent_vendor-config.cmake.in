@@ -1,0 +1,27 @@
+# micro_xrce_dds_agent_vendor-config.cmake.in
+# This file is used to export the targets and variables for micro_xrce_dds_agent_vendor
+
+# Find the library and includes relative to this config file's location
+get_filename_component(MICRO_XRCE_DDS_AGENT_VENDOR_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
+set(micro_xrce_dds_agent_vendor_INCLUDE_DIRS "${MICRO_XRCE_DDS_AGENT_VENDOR_CMAKE_DIR}/../../../include")
+set(micro_xrce_dds_agent_vendor_LIBRARIES "${MICRO_XRCE_DDS_AGENT_VENDOR_CMAKE_DIR}/../../../lib/libmicroxrcedds_agent.so")
+
+# Normalize paths to be absolute
+get_filename_component(micro_xrce_dds_agent_vendor_INCLUDE_DIRS "${micro_xrce_dds_agent_vendor_INCLUDE_DIRS}" ABSOLUTE)
+get_filename_component(micro_xrce_dds_agent_vendor_LIBRARIES "${micro_xrce_dds_agent_vendor_LIBRARIES}" ABSOLUTE)
+
+# Define the imported target
+if(NOT TARGET micro_xrce_dds_agent_vendor::micro_xrce_dds_agent)
+  add_library(micro_xrce_dds_agent_vendor::micro_xrce_dds_agent SHARED IMPORTED)
+  set_target_properties(micro_xrce_dds_agent_vendor::micro_xrce_dds_agent PROPERTIES
+    IMPORTED_LOCATION "${micro_xrce_dds_agent_vendor_LIBRARIES}"
+    INTERFACE_INCLUDE_DIRECTORIES "${micro_xrce_dds_agent_vendor_INCLUDE_DIRS}"
+  )
+endif()
+
+# Indicate that the package was found
+set(micro_xrce_dds_agent_vendor_FOUND TRUE)
+
+# Provide a way to get the installation prefix
+set(micro_xrce_dds_agent_vendor_INSTALL_PREFIX "${MICRO_XRCE_DDS_AGENT_VENDOR_CMAKE_DIR}/../../..")
+get_filename_component(micro_xrce_dds_agent_vendor_INSTALL_PREFIX "${micro_xrce_dds_agent_vendor_INSTALL_PREFIX}" ABSOLUTE)
