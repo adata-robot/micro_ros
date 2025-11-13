@@ -98,3 +98,9 @@ _deps
 
 # Qt Creator backups
 *.autosave
+
+# the bloom build results .debs
+*.ddeb
+*.obj*
+*.deb
+
