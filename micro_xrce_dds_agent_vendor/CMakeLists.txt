@@ -9,10 +9,9 @@ include(ExternalProject)
 set(MICRO_XRCE_DDS_AGENT_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/install)
 
 ExternalProject_Add(micro_xrce_dds_agent_ep
-  GIT_REPOSITORY
-    https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
-  GIT_TAG
-    v2.4.2
+  # Point to your local sibling folder instead of Git
+  SOURCE_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/../Micro-XRCE-DDS-Agent"
   PREFIX
     ${CMAKE_CURRENT_BINARY_DIR}/micro_xrce_dds_agent_src
   INSTALL_DIR
